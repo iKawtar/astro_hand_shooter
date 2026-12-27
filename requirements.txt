@@ -1,0 +1,5 @@
+# Versions compatibles et stables avec Python 3.12 (roues précompilées Windows/macOS/Linux)
+pygame>=2.6.0,<2.7
+numpy>=1.26.4,<2.0
+opencv-python>=4.10.0.84,<4.11
+mediapipe>=0.10.14,<0.10.22

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rapport — Contrôle gestuel de jeux vidéo par vision par ordinateur</title>
+  <style>
+    :root {
+      --primary: #1f2447;
+      --accent: #6c3fd1;
+      --accent-soft: #f2edff;
+      --muted: #5a6178;
+      --border: #dfe3ee;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #202433;
+      background: #f4f5f9;
+      margin: 0;
+      padding: 28px 16px;
+      line-height: 1.58;
+      font-size: 14.5px;
+    }
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 52px 58px;
+      box-shadow: 0 8px 30px rgba(24, 28, 62, 0.08);
+      border-radius: 10px;
+    }
+    .cover {
+      text-align: center;
+      padding: 36px 20px 30px;
+      border-bottom: 3px solid var(--accent);
+      margin-bottom: 34px;
+    }
+    .cover .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .cover h1 {
+      color: var(--primary);
+      font-size: 32px;
+      line-height: 1.18;
+      margin: 0 0 12px;
+    }
+    .cover .subtitle {
+      color: var(--muted);
+      font-size: 16.5px;
+      margin: 0 auto 22px;
+      max-width: 680px;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
+      text-align: left;
+      max-width: 620px;
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 21px;
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+      margin: 34px 0 12px;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #30365f;
+      font-size: 16px;
+      margin: 22px 0 8px;
+      page-break-after: avoid;
+    }
+    p { margin: 8px 0 11px; text-align: justify; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 13.5px;
+    }
+    th {
+      background: #2f334f;
+      color: #fff;
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 11px;
+    }
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8f9fc; }
+    code {
+      background: #f1f0f8;
+      color: #46268c;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+    }
+    pre {
+      background: #1b1e34;
+      color: #edf0ff;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+    .formula {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      border-radius: 4px;
+      font-family: "Cambria Math", Georgia, serif;
+      font-size: 15px;
+      color: #211640;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 14px 0 20px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fbfbfe;
+    }
+    .card h4 { margin: 0 0 8px; color: var(--accent); font-size: 14.5px; }
+    .shot {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      background: #fff;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .shot img {
+      width: 100%;
+      border-radius: 5px;
+      display: block;
+    }
+    .shot figcaption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+    .placeholder {
+      border: 2px dashed #9d8ad9;
+      background: #faf8ff;
+      border-radius: 8px;
+      padding: 26px 18px;
+      text-align: center;
+      color: #4f3a8f;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+    .placeholder strong { display: block; margin-bottom: 6px; font-size: 14px; }
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0;
+      font-size: 12.5px;
+    }
+    .step {
+      background: #eef1fb;
+      border: 1px solid #cfd6ef;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .arrow { color: var(--accent); font-weight: 700; }
+    .note-box {
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    .print-tip {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 12.8px; }
+      .page { box-shadow: none; padding: 18px 26px; max-width: 100%; }
+      .print-tip { display: none; }
+      h2 { margin-top: 22px; }
+      .shot img { max-height: 220px; object-fit: contain; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-tip">Astuce : appuie sur <strong>Ctrl + P</strong> → <em>Enregistrer en PDF</em> pour exporter ce rapport proprement au format A4.</div>
+  <main class="page">
+
+    <header class="cover">
+      <div class="tag">Rapport de projet · Computer Vision &amp; IHM</div>
+      <h1>Contrôle gestuel de jeux vidéo par vision par ordinateur</h1>
+      <p class="subtitle">
+        Deux approches complémentaires : pilotage d'un jeu navigateur (<em>Subway Surfers</em>) et conception d'un jeu natif Python (<em>Astro Dash</em>)
+      </p>
+      <div class="meta">
+        <div><strong>Volet A :</strong> <em>Subway Surfers</em> — Chaymaa Akrraye</div>
+        <div><strong>Volet B :</strong> <em>Astro Dash</em> — [Votre nom]</div>
+        <div><strong>Module :</strong> [Université / Filière / Matière]</div>
+        <div><strong>Année :</strong> [2025 – 2026]</div>
+      </div>
+    </header>
+
+    <h2>1. Introduction générale : vision par ordinateur et gamification</h2>
+    <p>
+      Les interfaces homme-machine classiques reposent principalement sur le clavier, la souris ou la manette. Bien que précises, ces commandes créent une séparation entre le mouvement naturel du joueur et l'action affichée à l'écran. L'essor des bibliothèques de <strong>vision par ordinateur</strong> temps réel — notamment <strong>OpenCV</strong> et <strong>MediaPipe</strong> — permet aujourd'hui de transformer une simple webcam en <strong>interface naturelle sans contact</strong>, sans capteur spécialisé ni surcoût matériel.
+    </p>
+    <p>
+      Dans la <strong>gamification</strong> et le jeu vidéo interactif, cette approche apporte quatre avantages majeurs :
+    </p>
+    <ul>
+      <li><strong>Immersion et engagement accrus :</strong> le corps ou la main devient directement le contrôleur du jeu.</li>
+      <li><strong>Accessibilité et ergonomie :</strong> adaptation des gestes, des seuils et de la sensibilité au profil du joueur.</li>
+      <li><strong>Activité motrice et pédagogie :</strong> apprentissage actif par le mouvement et démonstration concrète d'un pipeline d'IA embarquée.</li>
+      <li><strong>Universalité matérielle :</strong> une simple webcam standard (ou un smartphone via <em>Camo</em>) suffit.</li>
+    </ul>
+    <p>
+      Pour garantir une expérience réellement jouable, tout système gestuel doit répondre à quatre défis : la <strong>latence temps réel</strong>, l'<strong>invariance à la distance et à la morphologie</strong>, le <strong>filtrage anti-faux positifs</strong> (lissage, hystérésis, durée de maintien) et le <strong>confort d'utilisation</strong> (pause volontaire, commandes clavier de secours).
+    </p>
+
+    <h2>2. Deux approches d'intégration de MediaPipe dans les jeux</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Approche 1 — Jeu navigateur (wrapper clavier)</h4>
+        <p>Un script Python externe suit le joueur à la webcam et simule des touches clavier (<code>PyAutoGUI</code>) vers un jeu web existant.</p>
+        <div class="pipeline">
+          <span class="step">Webcam</span><span class="arrow">→</span>
+          <span class="step">MediaPipe Pose</span><span class="arrow">→</span>
+          <span class="step">PyAutoGUI</span><span class="arrow">→</span>
+          <span class="step">Navigateur</span>
+        </div>
+        <p><strong>Forces :</strong> rapide à déployer, aucun code source requis.<br><strong>Limite :</strong> focus clavier requis, commandes discrètes.</p>
+      </div>
+      <div class="card">
+        <h4>Approche 2 — Jeu natif Python (couplage direct)</h4>
+        <p>La détection est intégrée directement dans une application <strong>Pygame</strong> via un thread séparé, sans émulation clavier.</p>
+        <div class="pipeline">
+          <span class="step">Caméra / MP4</span><span class="arrow">→</span>
+          <span class="step">Hand Landmarker</span><span class="arrow">→</span>
+          <span class="step">HandState</span><span class="arrow">→</span>
+          <span class="step">Pygame 60 FPS</span>
+        </div>
+        <p><strong>Forces :</strong> contrôle continu fluide, HUD synchronisé, 60 FPS constants.<br><strong>Limite :</strong> développement complet du jeu.</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Critère</th><th>Volet A : <em>Subway Surfers</em></th><th>Volet B : <em>Astro Dash</em></th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Type de jeu</strong></td><td>Jeu navigateur tiers existant</td><td>Jeu d'arcade original natif Python</td></tr>
+        <tr><td><strong>Modèle MediaPipe</strong></td><td><strong>MediaPipe Pose</strong> (corps entier)</td><td><strong>Hand Landmarker — API Tasks</strong> (21 points main)</td></tr>
+        <tr><td><strong>Contrôle</strong></td><td>Discret (touches <code>← ↑ → ↓</code>)</td><td>Hybride : continu (pilotage, carrousel) + discret</td></tr>
+        <tr><td><strong>Communication</strong></td><td><code>PyAutoGUI</code> (focus navigateur requis)</td><td>Mémoire partagée (<code>HandState</code> + <code>threading.Lock</code>)</td></tr>
+        <tr><td><strong>Fluidité</strong></td><td>Boucle vidéo + délai anti-répétition</td><td>Thread séparé (<code>640×480</code>), jeu à <strong>60 FPS</strong></td></tr>
+        <tr><td><strong>Sources supportées</strong></td><td>Webcam temps réel</td><td>Webcam (<code>--camera N</code>, auto Camo) &amp; <code>--video</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Partie A — Contrôle gestuel de <em>Subway Surfers</em> (navigateur)</h2>
+    <div class="note-box">
+      <strong>Auteur :</strong> Chaymaa Akrraye &nbsp;|&nbsp;
+      <strong>GitHub :</strong> <a href="https://github.com/chaymaa09/subway-computer-vision">github.com/chaymaa09/subway-computer-vision</a>
+    </div>
+    <h3>3.1 Présentation, objectifs et fonctionnement</h3>
+    <p>
+      Ce prototype d'interaction homme-machine pilote la version navigateur de <em>Subway Surfers</em> par des gestes corporels. La webcam fournit une suite d'images analysées par <strong>MediaPipe Pose</strong> (épaules, hanches et poignets). La position des épaules estime les déplacements latéraux et verticaux, tandis que le rapprochement des poignets pendant <strong>dix images consécutives</strong> démarre le suivi et arme l'envoi des touches fléchées vers le navigateur au premier plan. Un délai minimal entre commandes limite les répétitions trop rapides.
+    </p>
+    <h3>3.2 Gestes et commandes</h3>
+    <table>
+      <thead><tr><th>Geste devant la webcam</th><th>Commande clavier</th><th>Action dans le jeu</th></tr></thead>
+      <tbody>
+        <tr><td>Déplacer le haut du corps vers la gauche</td><td><code>Flèche gauche</code></td><td>Changer de voie à gauche</td></tr>
+        <tr><td>Déplacer le haut du corps vers la droite</td><td><code>Flèche droite</code></td><td>Changer de voie à droite</td></tr>
+        <tr><td>Sauter</td><td><code>Flèche haut</code></td><td>Sauter</td></tr>
+        <tr><td>S'accroupir</td><td><code>Flèche bas</code></td><td>Faire une roulade</td></tr>
+        <tr><td>Joindre les mains pendant 10 images</td><td>—</td><td>Démarrer le suivi et activer le contrôleur</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Touches contrôleur :</strong> <code>G</code> (activer/désactiver l'envoi), <code>R</code> (réinitialiser et désarmer), <code>M</code> (inverser l'aperçu), <code>Q</code> ou <code>Échap</code> (quitter).</p>
+    <h3>3.3 Technologies et organisation logicielle</h3>
+    <p><strong>Stack :</strong> Python, OpenCV, MediaPipe Pose, NumPy, PyAutoGUI.</p>
+    <pre>main.py                  # Orchestration capture, pose, détection et affichage
+src/camera.py            # Ouverture webcam, lecture des images et aperçu
+src/pose_tracker.py      # Suivi MediaPipe Pose
+src/pose_measurements.py # Extraction des mesures corporelles
+src/gesture_detector.py  # Conversion des mesures en actions de jeu
+src/action_controller.py # Envoi des touches PyAutoGUI et délai anti-répétition
+src/overlay.py           # Affichage de l'état du suivi sur l'image
+src/config.py            # Seuils et paramètres centralisés</pre>
+
+    <div class="grid-2">
+      <div class="placeholder"><strong>[À INSÉRER — Capture A.1]</strong>Aperçu webcam avec repères MediaPipe Pose (geste d'armement : mains jointes).</div>
+      <div class="placeholder"><strong>[À INSÉRER — Capture A.2]</strong>Navigateur <em>Subway Surfers</em> + aperçu caméra pendant un déplacement / saut / roulade.</div>
+    </div>
+
+    <h2>4. Partie B — <em>Astro Dash</em> : jeu spatial natif contrôlé par la main</h2>
+    <h3>4.1 Présentation et parcours utilisateur</h3>
+    <p>
+      <em>Astro Dash</em> est un jeu d'arcade spatial original développé en Python avec <strong>Pygame</strong>, <strong>OpenCV</strong> et <strong>MediaPipe Hand Landmarker (API Tasks)</strong>. Tous les graphismes (dégradé cosmique, nébuleuses, planètes à anneaux, lune à cratères, 3 vaisseaux, OVNI, météores et logo) sont générés par code (rendu 2× puis <code>smoothscale</code>), sans aucune image externe.
+    </p>
+    <ol>
+      <li><strong>Page 1 — Présentation (<code>MENU</code>) :</strong> titre, instructions des gestes, meilleur score sauvegardé (<code>highscore.json</code>) et bouton <code>SUIVANT</code> (clic, <code>Entrée</code> ou pouce levé).</li>
+      <li><strong>Page 2 — Sélection de vaisseau (<code>SHIP_SELECT</code>) :</strong> carrousel glissant contrôlé en déplaçant la main gauche/droite entre <strong>NOVA</strong> (équilibré), <strong>ÉCLAIR</strong> (tir rapide) et <strong>PHÉNIX</strong> (bouclier +). Fermer le poing (<code>0,55 s</code>) confirme et lance la partie.</li>
+      <li><strong>Phase de jeu (<code>PLAYING</code>) :</strong> ennemis de plus en plus rapides (météores 50 pts, OVNI 100 pts, croiseurs Nova 250 pts), bouclier avec recharge (<code>5 s</code>), 3 vies, vagues progressives.</li>
+      <li><strong>Pause &amp; Game Over :</strong> signe L (<code>1,2 s</code>) pour pause/reprise, pouce levé (<code>0,8 s</code>) pour rejouer, touche <code>V</code> pour revenir au choix du vaisseau.</li>
+    </ol>
+
+    <h3>4.2 Gestes et commandes de secours</h3>
+    <table>
+      <thead><tr><th>Geste (image en miroir)</th><th>Maintien</th><th>Action</th><th>Clavier / Souris</th></tr></thead>
+      <tbody>
+        <tr><td>Déplacer la main (gauche / droite)</td><td>Continu</td><td>Piloter la fusée / glisser le carrousel</td><td><code>←</code> / <code>→</code> ou <code>A</code> / <code>D</code></td></tr>
+        <tr><td>Pincer pouce + index</td><td>Continu</td><td>Tirer des lasers</td><td><code>Espace</code></td></tr>
+        <tr><td>Poing fermé</td><td>Instant / 0,55 s</td><td>Bouclier (recharge 5 s) / valider le vaisseau</td><td><code>Shift</code> / <code>B</code> / <code>Entrée</code></td></tr>
+        <tr><td>Signe L (pouce + index en équerre)</td><td>1,2 s</td><td>Pause / Reprise</td><td><code>P</code> ou <code>Échap</code></td></tr>
+        <tr><td>Pouce vers le haut 👍</td><td>0,8 s</td><td>Suivant (Menu) / Rejouer (Game Over)</td><td><code>Entrée</code> ou <code>R</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 Explication mathématique des gestes</h3>
+    <p>MediaPipe fournit 21 points normalisés P<sub>i</sub> = (x<sub>i</sub>, y<sub>i</sub>). Chaque seuil est exprimé par rapport à la taille rigide de la main :</p>
+    <div class="formula">S = ‖ P<sub>0</sub> − P<sub>9</sub> ‖<sub>2</sub> &nbsp;&nbsp;(distance poignet → articulation MCP du majeur)</div>
+    <ul>
+      <li><strong>Pilotage lissé :</strong> barycentre de la paume <code>{0, 5, 9, 13, 17}</code>, remappé depuis la zone active <code>[0.12, 0.88] × [0.14, 0.86]</code>, zone morte (<code>0.012</code>) et lissage exponentiel (<code>0.20</code>). Axe verrouillé horizontalement par défaut (<code>PLAYER_MOVE_AXIS = "horizontal"</code>).</li>
+      <li><strong>Pincement (tir) :</strong> <code>r = ‖P₄ − P₈‖₂ / S</code> avec hystérésis (activation &lt; <code>0.36</code>, relâchement &gt; <code>0.46</code>).</li>
+      <li><strong>Doigt tendu / replié :</strong> tendu si <code>‖P<sub>tip</sub> − P₀‖₂ &gt; 1.12 × ‖P<sub>pip</sub> − P₀‖₂</code> ; replié si <code>≤ 1.18 × ‖P<sub>pip</sub> − P₀‖₂</code> ou <code>‖P<sub>tip</sub> − P<sub>mcp</sub>‖₂ ≤ 0.62 × S</code> (robuste aux mains légèrement inclinées).</li>
+      <li><strong>Poing fermé &amp; pouce levé :</strong> pouce levé si les 4 doigts sont repliés et <code>y₄ &lt; y₃ &lt; y₂</code> avec <code>y₂ − y₄ &gt; 0.26 × S</code>. Poing fermé avec hystérésis (reste actif tant que moins de 2 doigts se rouvrent) et verrouillage du carrousel dès 3 doigts repliés.</li>
+      <li><strong>Signe L (pause) :</strong> index et pouce tendus, 3 autres doigts repliés, <code>r ≥ 0.65</code>, et angle entre <code>(P₄ − P₂)</code> et <code>(P₈ − P₅)</code> compris entre <strong>40° et 135°</strong>.</li>
+    </ul>
+
+    <h3>4.4 Architecture et robustesse caméra</h3>
+    <p><strong>Stack :</strong> Python 3.12, Pygame 2.6.x, OpenCV 4.10.x, MediaPipe Hand Landmarker (API Tasks, 0.10.x), NumPy &lt; 2.0.</p>
+    <p>
+      La capture vidéo (<code>640×480</code>) et l'inférence <code>RunningMode.VIDEO</code> tournent dans un <strong>thread dédié</strong> (<code>HandTrackerThread</code>) pour maintenir 60 FPS en jeu. Sous Windows, la fonction d'ouverture teste automatiquement <code>CAP_MSMF</code> puis <code>CAP_DSHOW</code> puis le backend par défaut en rejetant tout flux renvoyant un écran noir — garantissant un fonctionnement fluide aussi bien avec <strong>Camo</strong> qu'avec une webcam classique. L'option <code>--video fichier.mp4</code> permet de rejouer et valider une séquence enregistrée.
+    </p>
+
+    <h3>4.5 Galerie de captures d'écran — Volet B</h3>
+    <div class="grid-2">
+      <figure class="shot">
+        <img src="screenshots/page1_menu.png" alt="Écran d'accueil Astro Dash">
+        <figcaption>Figure B.1 — Page 1 : présentation, instructions et bouton Suivant.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/page2_select_v2.png" alt="Sélection de vaisseau Astro Dash">
+        <figcaption>Figure B.2 — Page 2 : carrousel glissant et jauge de validation par poing fermé.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/game_eclair.png" alt="Gameplay Éclair Astro Dash">
+        <figcaption>Figure B.3 — Phase de jeu avec le vaisseau Éclair et HUD complet.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/page3_gameover_v2.png" alt="Écran Game Over Astro Dash">
+        <figcaption>Figure B.4 — Fin de partie : score, record, changement de vaisseau et rejouer.</figcaption>
+      </figure>
+    </div>
+    <div class="grid-2">
+      <div class="placeholder"><strong>[À INSÉRER — Capture B.5]</strong>Petite fenêtre caméra OpenCV (<code>360×270</code>) avec points de la main, geste détecté et FPS.</div>
+      <div class="placeholder"><strong>[À INSÉRER — Capture B.6]</strong>Vue côte à côte (jeu <em>Astro Dash</em> + caméra) pendant une action live (bouclier, signe L ou pouce levé).</div>
+    </div>
+
+    <h2>5. Analyse comparative, limites et améliorations</h2>
+    <p>
+      Les deux volets illustrent la complémentarité entre <strong>pilotage corporel d'un jeu tiers</strong> (<em>Subway Surfers</em>) et <strong>couplage direct dans un jeu conçu sur mesure</strong> (<em>Astro Dash</em>). Les principales limites communes concernent la sensibilité à l'éclairage, la latence des caméras virtuelles en Wi-Fi (USB recommandé), la fatigue gestuelle sur de longues sessions et la contrainte de focus clavier pour le volet navigateur.
+    </p>
+    <p>
+      Les améliorations futures incluent la calibration automatique par joueur, l'ajout d'effets sonores procéduraux dans <em>Astro Dash</em>, un mode coopératif à deux mains et une campagne de mesures quantitatives (taux de reconnaissance, latence, FPS).
+    </p>
+
+    <h2>6. Conclusion</h2>
+    <p>
+      Ce travail propose une vue unifiée du contrôle gestuel appliqué au jeu vidéo par vision par ordinateur : adapter rapidement un jeu navigateur existant grâce à <strong>MediaPipe Pose</strong> et <strong>PyAutoGUI</strong>, ou concevoir une expérience native complète, fluide et sans contact grâce à <strong>MediaPipe Hand Landmarker (API Tasks)</strong>, <strong>OpenCV</strong> et <strong>Pygame</strong>. Ces deux réalisations démontrent qu'une simple webcam suffit aujourd'hui pour créer des interfaces ludiques naturelles, accessibles et techniquement solides.
+    </p>
+
+  </main>
+</body>
+</html>

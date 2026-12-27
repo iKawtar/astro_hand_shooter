@@ -1,0 +1,26 @@
+# Environnements virtuels et caches Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Données locales générées par le jeu
+highscore.json
+
+# Modèle MediaPipe volumineux (téléchargé automatiquement au lancement)
+models/*.task
+
+# Vidéos de test et captures de démo
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# IDE / Système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
